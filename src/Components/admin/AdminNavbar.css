@@ -1,0 +1,193 @@
+.admin-command-navbar {
+  height: 80px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eff6ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.command-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.node-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #64748b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+}
+
+.breadcrumb-path {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.path-chevron {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.path-current {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.command-right {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.system-health-indicators {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.health-node {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  position: relative;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.health-node:hover {
+  color: #2563eb;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.pulse-green {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+}
+
+.profile-anchor-pro {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-left: 2rem;
+  border-left: 1px solid #f1f5f9;
+}
+
+.profile-details-pro {
+  text-align: right;
+}
+
+.admin-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.admin-clearance {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.clearance-dot {
+  width: 6px;
+  height: 6px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+.admin-clearance small {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.profile-avatar-pro {
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.logout-trigger-pro {
+  width: 36px;
+  height: 36px;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-trigger-pro:hover {
+  background: #ef4444;
+  color: white;
+  transform: scale(1.05);
+}
+
+.mobile-menu-trigger {
+  display: none;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .admin-command-navbar { padding: 0 1.5rem; }
+  .profile-details-pro { display: none; }
+  .system-health-indicators { display: none; }
+  .mobile-menu-trigger { display: block; }
+}

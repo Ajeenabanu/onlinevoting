@@ -1,0 +1,259 @@
+.voting-results-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.title-area h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.title-area p {
+  color: var(--text-muted);
+}
+
+.election-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.election-selector label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.election-selector select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  color: var(--text-main);
+  font-weight: 600;
+  outline: none;
+  min-width: 300px;
+}
+
+.results-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.card-icon {
+  width: 54px;
+  height: 54px;
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary-color);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-data h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.card-data p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.main-results-area {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 2rem;
+}
+
+.visualization-section, .winner-prediction {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.live-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.candidate-rank {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  width: 40px;
+}
+
+.candidate-details {
+  flex: 1;
+}
+
+.candidate-details h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.candidate-details span {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.vote-stats {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.vote-stats .count {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.vote-stats .percent {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.progress-bar-container {
+  height: 12px;
+  background: var(--bg-main);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.status-indicator {
+  margin-top: 2rem;
+  text-align: center;
+  padding: 2rem;
+  background: var(--bg-main);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.winner-icon {
+  color: #fbbf24;
+  margin-bottom: 1.5rem;
+}
+
+.live-icon {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.status-indicator h3 {
+  margin-bottom: 1rem;
+}
+
+.status-indicator p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.empty-results {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .main-results-area {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .election-selector {
+    width: 100%;
+  }
+  .election-selector select {
+    min-width: 100%;
+  }
+}

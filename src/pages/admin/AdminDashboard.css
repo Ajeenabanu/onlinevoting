@@ -1,0 +1,299 @@
+.admin-dash-corridor {
+  width: 100%;
+  animation: adminDashFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes adminDashFadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.admin-dash-header {
+  margin-bottom: 4rem;
+  border-left: 5px solid var(--accent-blue);
+  padding-left: 2rem;
+}
+
+.admin-dash-header h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.admin-dash-header h2 span { color: var(--accent-blue); }
+
+.admin-dash-header p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  font-weight: 400;
+}
+
+.admin-dash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.admin-dash-card {
+  background: white;
+  border: 1px solid var(--app-border);
+  padding: 1.5rem 1.25rem;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-dash-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-8px);
+}
+
+.admin-dash-card-icon {
+  width: 48px;
+  height: 48px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  margin-bottom: 1.5rem;
+}
+
+.admin-dash-card-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.admin-dash-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-dash-pulse-dot {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+  animation: adminDashPulse 2s infinite;
+}
+
+@keyframes adminDashPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.admin-dash-status-badge {
+  margin-top: 1rem;
+  align-self: flex-start;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.admin-dash-card.nominal .admin-dash-status-badge { background: #f0fdf4; color: var(--accent-emerald); }
+.admin-dash-card.alert .admin-dash-status-badge { background: #fef2f2; color: #ef4444; }
+.admin-dash-card.pending .admin-dash-status-badge { background: #f9fafb; color: var(--text-muted); }
+
+.admin-dash-matrix-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+}
+
+.admin-dash-module {
+  background: white;
+  border-radius: 32px;
+  border: 1px solid var(--app-border);
+  padding: 3rem;
+}
+
+.admin-dash-module-header {
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-dash-module-header h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-dash-module-header span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.admin-dash-module-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-dash-log-entry {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 20px;
+  margin-bottom: 1.25rem;
+  transition: 0.3s;
+}
+
+.admin-dash-log-entry:hover { background: #f1f5f9; }
+
+.admin-dash-log-time {
+  width: 100px;
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  font-weight: 800;
+}
+
+.admin-dash-log-msg {
+  font-size: 0.9rem;
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.admin-dash-status-item {
+  margin-bottom: 2.5rem;
+}
+
+.admin-dash-status-item label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.admin-dash-status-bar {
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.admin-dash-fill {
+  height: 100%;
+  background: var(--accent-blue);
+  border-radius: 100px;
+}
+
+.admin-dash-fill.emerald { background: var(--accent-emerald); }
+
+.admin-dash-percent {
+  display: block;
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.admin-dash-graph-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.admin-dash-graph-info {
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 16px;
+}
+
+.graph-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.graph-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+
+.graph-info-item span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.graph-info-item strong {
+  font-size: 1.2rem;
+  color: #0f172a;
+  font-family: 'Outfit', sans-serif;
+}
+
+.admin-dash-svg-wrapper {
+  width: 100%;
+  height: auto;
+  padding: 1rem;
+}
+
+.admin-dash-svg-wrapper svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.admin-dash-loading {
+  text-align: center;
+  padding: 10rem;
+  color: var(--accent-blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 1400px) {
+  .admin-dash-matrix-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .admin-dash-header h2 { font-size: 2.15rem; }
+  .admin-dash-stats-grid { grid-template-columns: 1fr; }
+}

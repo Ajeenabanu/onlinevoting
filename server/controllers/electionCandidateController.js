@@ -19,7 +19,7 @@ export const applyForElectionSegment = async (req, res) => {
       if (!selectedSymbol) return res.status(404).json({ message: 'Electoral symbol not found' });
 
       // If Independent, check if anyone else in this division/segment has taken it
-      if (selectedSymbol.category === 'Independent') {
+      if (selectedSymbol.category === 'Independent' || selectedSymbol.category === 'Independent Party') {
         const query = { 
           electionId, 
           symbolId,

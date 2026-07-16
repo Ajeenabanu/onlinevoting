@@ -43,10 +43,8 @@ const CastVote = () => {
       setVerificationError(null);
 
       try {
-        const userData = JSON.parse(localStorage.getItem('user'));
-        const result = await verifyVoterId({ 
-          image: base64Image, 
-          userId: userData?._id 
+const result = await verifyVoterId({ 
+        image: base64Image
         });
 
         if (result.success) {

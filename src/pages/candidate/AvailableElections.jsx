@@ -418,7 +418,7 @@ const AvailableElections = () => {
                       
                       <div className="symbol-selector-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', gap: '1rem' }}>
                         {symbols.map((sym) => {
-                          const isTaken = sym.category === 'Independent' && securedSymbols.includes(sym._id.toString());
+                          const isTaken = (sym.category === 'Independent' || sym.category === 'Independent Party') && securedSymbols.includes(sym._id.toString());
                           const isSelected = selectedSymbol?._id === sym._id;
                           
                           return (

@@ -13,8 +13,8 @@ const SymbolSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['Independent', 'Party'],
-    default: 'Independent'
+    enum: ['Independent', 'Independent Party', 'Institutional Party', 'Party'],
+    default: 'Independent Party'
   },
   status: {
     type: String,

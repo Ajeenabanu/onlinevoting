@@ -25,7 +25,7 @@ const AssetManagement = () => {
     name: '',
     image: null,
     imagePreview: null,
-    category: 'Independent'
+    category: 'Independent Party'
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -86,7 +86,7 @@ const AssetManagement = () => {
         toast.success('New symbol cluster initialized on the ledger.');
       }
 
-      setFormData({ name: '', image: null, imagePreview: null, category: 'Independent' });
+      setFormData({ name: '', image: null, imagePreview: null, category: 'Independent Party' });
       setEditingSymbol(null);
       setActiveTab('view');
       fetchSymbols();
@@ -114,13 +114,13 @@ const AssetManagement = () => {
       name: symbol.name,
       image: null, // Keep null unless user uploads new one
       imagePreview: `http://localhost:5000/${symbol.image}`,
-      category: symbol.category || 'Independent'
+      category: symbol.category || 'Independent Party'
     });
     setActiveTab('add');
   };
 
   const resetForm = () => {
-    setFormData({ name: '', image: null, imagePreview: null, category: 'Independent' });
+    setFormData({ name: '', image: null, imagePreview: null, category: 'Independent Party' });
     setEditingSymbol(null);
     if (activeTab === 'add') setActiveTab('view');
   };
@@ -143,7 +143,7 @@ const AssetManagement = () => {
             className={`rdm-tab-btn ${activeTab === 'add' ? 'active' : ''}`}
             onClick={() => {
               setEditingSymbol(null);
-              setFormData({ name: '', image: null, imagePreview: null });
+              setFormData({ name: '', image: null, imagePreview: null, category: 'Independent Party' });
               setActiveTab('add');
             }}
           >
@@ -259,8 +259,8 @@ const AssetManagement = () => {
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   >
-                    <option value="Independent">Independent (Single Candidate per Division)</option>
-                    <option value="Party">Institutional Party (Multi-Candidate Usage)</option>
+                    <option value="Independent Party">Independent Party</option>
+                    <option value="Institutional Party">Institutional Party</option>
                   </select>
                 </div>
 

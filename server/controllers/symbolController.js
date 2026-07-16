@@ -3,14 +3,22 @@ import { saveBase64File, removeFile } from '../utils/fileHelper.js';
 
 export const createSymbol = async (req, res) => {
   try {
-    const { name, image } = req.body;
+    const { name, image, category } = req.body;
 
     const existingSymbol = await Symbol.findOne({ name });
     if (existingSymbol) {
       return res.status(400).json({ message: 'Symbol identity already initialized in the registry' });
     }
 
-    const symbol = new Symbol({ name, image: 'temp_path' }); 
+    const normalizedCategory = category === 'Party' || category === 'Institutional Party'
+      ? 'Institutional Party'
+      : (category === 'Independent' || category === 'Independent Party' ? 'Independent Party' : 'Independent Party');
+
+    const symbol = new Symbol({
+      name,
+      image: 'temp_path',
+      category: normalizedCategory
+    });
     const entityId = symbol._id.toString().slice(-6);
     const imagePath = saveBase64File(image, 'symbol', entityId);
 
@@ -39,7 +47,7 @@ export const getAllSymbols = async (req, res) => {
 export const updateSymbol = async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, image } = req.body;
+    const { name, image, category } = req.body;
 
     const symbol = await Symbol.findById(id);
     if (!symbol) {
@@ -47,6 +55,11 @@ export const updateSymbol = async (req, res) => {
     }
 
     if (name) symbol.name = name;
+    if (category) {
+      symbol.category = category === 'Party' || category === 'Institutional Party'
+        ? 'Institutional Party'
+        : (category === 'Independent' || category === 'Independent Party' ? 'Independent Party' : symbol.category);
+    }
 
     if (image && image.includes('base64')) {
       // Purge old icon before anchoring new one

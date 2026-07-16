@@ -57,14 +57,13 @@ const CandidateCastVote = () => {
     reader.onloadend = async () => {
       const base64Image = reader.result;
       setIdImage(base64Image);
+      setIsVerified(false);
       setVerifyingId(true);
       setVerificationError(null);
 
       try {
-        const userData = JSON.parse(localStorage.getItem('user'));
         const result = await verifyVoterId({ 
-          image: base64Image, 
-          userId: userData?._id 
+          image: base64Image
         });
 
         if (result.success) {
@@ -72,8 +71,12 @@ const CandidateCastVote = () => {
           setTimeout(() => {
             setStep(election?.type === 'LocalBody' ? 1 : 2);
           }, 1500);
+        } else {
+          setIsVerified(false);
+          setVerificationError(result.message || 'Identity is not authorized.');
         }
       } catch (err) {
+        setIsVerified(false);
         setVerificationError(err.message || 'Identity verification failed.');
       } finally {
         setVerifyingId(false);
